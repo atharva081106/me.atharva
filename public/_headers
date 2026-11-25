@@ -1,0 +1,38 @@
+/frames_4k/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/frames_mobile/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/end_frames/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/end_frames_mobile/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/transition_frames/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/transition_frames_mobile/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/lab_frames/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/lab_frames_mobile/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/exp_frames/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/exp_frames_mobile/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/contact_frames/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/contact_frames_mobile/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

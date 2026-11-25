@@ -1,0 +1,50 @@
+# Dependencies & build outputs
+node_modules/
+.next/
+out/
+.open-next/
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
+next-env.d.ts
+__pycache__/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+
+# Agent & IDE rules
+.agents/
+.claude/
+.cursor/
+.github/
+.clinerules
+.cursorrules
+.windsurfrules
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+
+# Duplicate root asset folders (live copies are in public/)
+/assets/
+/end_frames/
+/end_frames_mobile/
+/fonts/
+/frames/
+/frames_4k/
+/frames_mobile/
+/_out_staging/
+
+# Root scratch scripts, test outputs, and archives
+/*.py
+/*.jpg
+/*.png
+/*.webp
+/*.zip
+/*.mp3
+/*.bat
+/*.woff
+/*.pdf
+/test_svg_font.html
