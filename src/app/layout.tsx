@@ -1,41 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Cinzel, Cinzel_Decorative, JetBrains_Mono, Caveat, Covered_By_Your_Grace } from 'next/font/google';
 import './globals.css';
-
-const cinzel = Cinzel({
-  subsets: ['latin'],
-  weight: ['700', '900'],
-  variable: '--font-cinzel',
-  display: 'swap',
-});
-
-const cinzelDecorative = Cinzel_Decorative({
-  subsets: ['latin'],
-  weight: ['700', '900'],
-  variable: '--font-cinzel-decorative',
-  display: 'swap',
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-jetbrains-mono',
-  display: 'swap',
-});
-
-const caveat = Caveat({
-  subsets: ['latin'],
-  weight: ['600', '700'],
-  variable: '--font-caveat',
-  display: 'swap',
-});
-
-const coveredByYourGrace = Covered_By_Your_Grace({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-joyce-brush',
-  display: 'swap',
-});
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL
   ? process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, '')
@@ -90,11 +54,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      prefix="og: https://ogp.me/ns#"
-      className={`${cinzel.variable} ${cinzelDecorative.variable} ${jetbrainsMono.variable} ${caveat.variable} ${coveredByYourGrace.variable}`}
-    >
+    <html lang="en" prefix="og: https://ogp.me/ns#">
       <body>{children}</body>
     </html>
   );
