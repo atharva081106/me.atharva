@@ -37,24 +37,36 @@ const coveredByYourGrace = Covered_By_Your_Grace({
   display: 'swap',
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL
+  ? process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, '')
+  : process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'https://me.atharvawani.workers.dev';
+const OG_IMAGE_URL = `${SITE_URL}/og-image.jpg`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://atharvawani.com'),
+  metadataBase: new URL(SITE_URL),
   title: 'Atharva Wani — AI Engineer & Full-Stack Builder',
-  description: 'Atmospheric cinematic portfolio of Atharva Wani: AI Engineer, ML Practitioner, and Full-Stack Builder.',
+  description: 'Interactive portfolio of Atharva Wani — AI Engineer, ML Practitioner, and Full-Stack Builder building intelligent systems.',
   keywords: ['Atharva Wani', 'AI Engineer', 'Machine Learning', 'Full-Stack Developer', 'Portfolio'],
   authors: [{ name: 'Atharva Wani' }],
+  alternates: {
+    canonical: `${SITE_URL}/`,
+  },
   openGraph: {
-    title: 'Atharva Wani — Portfolio',
+    title: 'Atharva Wani — AI Engineer & Full-Stack Builder',
     description: 'Building intelligent systems that solve real problems.',
-    url: 'https://atharvawani.com',
+    url: `${SITE_URL}/`,
     siteName: 'Atharva Wani Portfolio',
     type: 'website',
     images: [
       {
-        url: '/og-image.jpg',
+        url: OG_IMAGE_URL,
+        secureUrl: OG_IMAGE_URL,
         width: 1200,
         height: 630,
         alt: 'Atharva Wani — AI Engineer & Full-Stack Builder',
+        type: 'image/jpeg',
       },
     ],
   },
@@ -62,7 +74,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Atharva Wani — AI Engineer & Full-Stack Builder',
     description: 'Building intelligent systems that solve real problems.',
-    images: ['/og-image.jpg'],
+    images: [OG_IMAGE_URL],
   },
 };
 
@@ -80,6 +92,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      prefix="og: https://ogp.me/ns#"
       className={`${cinzel.variable} ${cinzelDecorative.variable} ${jetbrainsMono.variable} ${caveat.variable} ${coveredByYourGrace.variable}`}
     >
       <body>{children}</body>

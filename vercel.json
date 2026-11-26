@@ -1,0 +1,22 @@
+{
+  "headers": [
+    {
+      "source": "/(frames_4k|frames_mobile|end_frames|end_frames_mobile|transition_frames|transition_frames_mobile|lab_frames|lab_frames_mobile|exp_frames|exp_frames_mobile|contact_frames|contact_frames_mobile)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/og-image.jpg",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ]
+}
