@@ -72,17 +72,6 @@ export default function HeroCanvas() {
     const expLoadedSet = new Set<number>();
     const contactImageCache = new Map<number, HTMLImageElement>();
     const contactLoadedSet = new Set<number>();
-    const bitmapCache = new WeakMap<HTMLImageElement, ImageBitmap>();
-
-    function decodeToBitmap(img: HTMLImageElement) {
-      if (typeof createImageBitmap !== 'function' || bitmapCache.has(img)) return;
-      if (!img.complete || img.naturalWidth === 0) return;
-      createImageBitmap(img)
-        .then(bm => {
-          bitmapCache.set(img, bm);
-        })
-        .catch(() => { });
-    }
 
     let targetFrame = 1;
     let currentFrame = 1;
@@ -156,12 +145,10 @@ export default function HeroCanvas() {
 
     function drawCover(img: HTMLImageElement) {
       if (!canvas || !ctx || !img || !img.complete || img.naturalWidth === 0) return;
-      const bm = bitmapCache.get(img);
-      const source: CanvasImageSource = bm || img;
       const cw = canvas.width;
       const ch = canvas.height;
-      const iw = bm ? bm.width : img.naturalWidth;
-      const ih = bm ? bm.height : img.naturalHeight;
+      const iw = img.naturalWidth;
+      const ih = img.naturalHeight;
 
       const scale = Math.max(cw / iw, ch / ih);
       const nw = Math.round(iw * scale);
@@ -169,17 +156,15 @@ export default function HeroCanvas() {
       const x = Math.round((cw - nw) * 0.5);
       const y = Math.round((ch - nh) * 0.5);
 
-      ctx.drawImage(source, x, y, nw, nh);
+      ctx.drawImage(img, x, y, nw, nh);
     }
 
     function drawCoverZoom(img: HTMLImageElement, zoom = 1.0) {
       if (!canvas || !ctx || !img || !img.complete || img.naturalWidth === 0) return;
-      const bm = bitmapCache.get(img);
-      const source: CanvasImageSource = bm || img;
       const cw = canvas.width;
       const ch = canvas.height;
-      const iw = bm ? bm.width : img.naturalWidth;
-      const ih = bm ? bm.height : img.naturalHeight;
+      const iw = img.naturalWidth;
+      const ih = img.naturalHeight;
 
       const scale = Math.max(cw / iw, ch / ih) * zoom;
       const nw = Math.round(iw * scale);
@@ -187,7 +172,7 @@ export default function HeroCanvas() {
       const x = Math.round((cw - nw) * 0.5);
       const y = Math.round((ch - nh) * 0.42);
 
-      ctx.drawImage(source, x, y, nw, nh);
+      ctx.drawImage(img, x, y, nw, nh);
     }
 
     function drawLightningFlash(intensity: number) {
@@ -441,7 +426,6 @@ export default function HeroCanvas() {
       const onComplete = () => {
         if (img.naturalWidth > 0) {
           loadedSet.add(frameNum);
-          decodeToBitmap(img);
           if (Math.round(currentFrame) === frameNum || lastDrawnFrame === 0) {
             drawFrame(frameNum, true);
           }
@@ -467,7 +451,6 @@ export default function HeroCanvas() {
       const onComplete = () => {
         if (img.naturalWidth > 0) {
           endLoadedSet.add(frameNum);
-          decodeToBitmap(img);
         }
       };
 
@@ -490,7 +473,6 @@ export default function HeroCanvas() {
       const onComplete = () => {
         if (img.naturalWidth > 0) {
           transitionLoadedSet.add(frameNum);
-          decodeToBitmap(img);
         }
       };
 
@@ -513,7 +495,6 @@ export default function HeroCanvas() {
       const onComplete = () => {
         if (img.naturalWidth > 0) {
           labLoadedSet.add(frameNum);
-          decodeToBitmap(img);
         }
       };
 
@@ -536,7 +517,6 @@ export default function HeroCanvas() {
       const onComplete = () => {
         if (img.naturalWidth > 0) {
           expLoadedSet.add(frameNum);
-          decodeToBitmap(img);
         }
       };
 
@@ -559,7 +539,6 @@ export default function HeroCanvas() {
       const onComplete = () => {
         if (img.naturalWidth > 0) {
           contactLoadedSet.add(frameNum);
-          decodeToBitmap(img);
         }
       };
 
